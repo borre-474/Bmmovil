@@ -1,0 +1,212 @@
+android-billetera-virtual/
+├── app/
+│   ├── build.gradle.kts
+│   ├── proguard-rules.pro
+│   └── src/
+│       ├── main/
+│       │   ├── AndroidManifest.xml
+│       │   ├── java/
+│       │   │   └── com/
+│       │   │       └── billeteravirtual/
+│       │   │           └── app/
+│       │   │               ├── MainActivity.kt
+│       │   │               ├── BilleteraApplication.kt
+│       │   │               │
+│       │   │               ├── core/                          🔧 MÓDULO TRANSVERSAL
+│       │   │               │   ├── network/                   🌐 Configuración API
+│       │   │               │   │   ├── ApiService.kt
+│       │   │               │   │   ├── NetworkModule.kt
+│       │   │               │   │   ├── interceptors/
+│       │   │               │   │   │   ├── AuthInterceptor.kt
+│       │   │               │   │   │   └── ErrorInterceptor.kt
+│       │   │               │   │   └── models/
+│       │   │               │   │       └── ApiResponse.kt
+│       │   │               │   │
+│       │   │               │   ├── datastore/                 💾 DataStore Local
+│       │   │               │   │   ├── UserPreferences.kt
+│       │   │               │   │   └── DataStoreModule.kt
+│       │   │               │   │
+│       │   │               │   ├── services/                  🔔 Notificaciones
+│       │   │               │   │   ├── FirebaseMessagingService.kt
+│       │   │               │   │   └── NotificationHelper.kt
+│       │   │               │   │
+│       │   │               │   ├── utils/                     🛠️ Utilidades
+│       │   │               │   │   ├── CurrencyFormatter.kt
+│       │   │               │   │   ├── DateFormatter.kt
+│       │   │               │   │   ├── Validators.kt
+│       │   │               │   │   └── Constants.kt
+│       │   │               │   │
+│       │   │               │   └── theme/                     🎨 Tema Compose
+│       │   │               │       ├── Color.kt              (Paleta: 292B8E, 44BB74, FF6F00, FFD900)
+│       │   │               │       ├── Theme.kt
+│       │   │               │       ├── Type.kt
+│       │   │               │       └── Shape.kt
+│       │   │               │
+│       │   │               └── features/                      📦 MÓDULOS POR FUNCIONALIDAD
+│       │   │                   │
+│       │   │                   ├── auth/                     🔐 AUTENTICACIÓN
+│       │   │                   │   ├── presentation/         📱 CAPA PRESENTACIÓN
+│       │   │                   │   │   ├── ui/
+│       │   │                   │   │   │   ├── LoginScreen.kt
+│       │   │                   │   │   │   ├── RegisterScreen.kt
+│       │   │                   │   │   │   └── OnboardingScreen.kt
+│       │   │                   │   │   └── viewmodel/
+│       │   │                   │   │       └── AuthViewModel.kt
+│       │   │                   │   │
+│       │   │                   │   ├── domain/               💼 CAPA DOMINIO
+│       │   │                   │   │   ├── models/
+│       │   │                   │   │   │   └── User.kt
+│       │   │                   │   │   ├── usecases/
+│       │   │                   │   │   │   ├── LoginUseCase.kt
+│       │   │                   │   │   │   ├── RegisterUseCase.kt
+│       │   │                   │   │   │   └── ValidateSessionUseCase.kt
+│       │   │                   │   │   └── repository/
+│       │   │                   │   │       └── AuthRepository.kt      [INTERFACE]
+│       │   │                   │   │
+│       │   │                   │   └── data/                 💾 CAPA DATOS
+│       │   │                   │       ├── remote/
+│       │   │                   │       │   ├── AuthDataSource.kt
+│       │   │                   │       │   └── UserDto.kt
+│       │   │                   │       └── repository/
+│       │   │                   │           └── AuthRepositoryImpl.kt [IMPLEMENTACIÓN]
+│       │   │                   │
+│       │   │                   ├── transactions/             💰 TRANSACCIONES ⭐ EJEMPLO COMPLETO
+│       │   │                   │   ├── presentation/         📱 CAPA PRESENTACIÓN
+│       │   │                   │   │   ├── ui/
+│       │   │                   │   │   │   ├── TransactionListScreen.kt
+│       │   │                   │   │   │   ├── AddTransactionScreen.kt
+│       │   │                   │   │   │   └── TransactionDetailScreen.kt
+│       │   │                   │   │   └── viewmodel/
+│       │   │                   │   │       └── TransactionViewModel.kt   ⭐ Inyecta 3 Use Cases
+│       │   │                   │   │
+│       │   │                   │   ├── domain/               💼 CAPA DOMINIO
+│       │   │                   │   │   ├── models/
+│       │   │                   │   │   │   ├── Transaction.kt
+│       │   │                   │   │   │   └── TransactionType.kt     (INGRESO/GASTO)
+│       │   │                   │   │   ├── usecases/
+│       │   │                   │   │   │   ├── GetTransactionsUseCase.kt
+│       │   │                   │   │   │   ├── AddTransactionUseCase.kt
+│       │   │                   │   │   │   └── CalculateBalanceUseCase.kt  ⭐ (ingresos - gastos)
+│       │   │                   │   │   └── repository/
+│       │   │                   │   │       └── TransactionRepository.kt   [INTERFACE]
+│       │   │                   │   │
+│       │   │                   │   └── data/                 💾 CAPA DATOS
+│       │   │                   │       ├── remote/
+│       │   │                   │       │   ├── TransactionDataSource.kt
+│       │   │                   │       │   └── TransactionDto.kt
+│       │   │                   │       └── repository/
+│       │   │                   │           └── TransactionRepositoryImpl.kt
+│       │   │                   │
+│       │   │                   ├── debts/                    📊 DEUDAS
+│       │   │                   │   ├── presentation/
+│       │   │                   │   │   ├── ui/
+│       │   │                   │   │   │   ├── DebtListScreen.kt
+│       │   │                   │   │   │   └── AddDebtScreen.kt
+│       │   │                   │   │   └── viewmodel/
+│       │   │                   │   │       └── DebtViewModel.kt
+│       │   │                   │   ├── domain/
+│       │   │                   │   │   ├── models/
+│       │   │                   │   │   │   └── Debt.kt
+│       │   │                   │   │   ├── usecases/
+│       │   │                   │   │   │   ├── GetDebtsUseCase.kt
+│       │   │                   │   │   │   └── AddDebtUseCase.kt
+│       │   │                   │   │   └── repository/
+│       │   │                   │   │       └── DebtRepository.kt
+│       │   │                   │   └── data/
+│       │   │                   │       ├── remote/
+│       │   │                   │       │   ├── DebtDataSource.kt
+│       │   │                   │       │   └── DebtDto.kt
+│       │   │                   │       └── repository/
+│       │   │                   │           └── DebtRepositoryImpl.kt
+│       │   │                   │
+│       │   │                   └── analytics/               📈 REPORTES/GRÁFICOS
+│       │   │                       ├── presentation/
+│       │   │                       │   ├── ui/
+│       │   │                       │   │   └── AnalyticsScreen.kt
+│       │   │                       │   └── viewmodel/
+│       │   │                       │       └── AnalyticsViewModel.kt
+│       │   │                       ├── domain/
+│       │   │                       │   ├── models/
+│       │   │                       │   │   └── ChartData.kt
+│       │   │                       │   ├── usecases/
+│       │   │                       │   │   └── GenerateReportUseCase.kt
+│       │   │                       │   └── repository/
+│       │   │                       │       └── AnalyticsRepository.kt
+│       │   │                       └── data/
+│       │   │                           ├── remote/
+│       │   │                           │   └── AnalyticsDataSource.kt
+│       │   │                           └── repository/
+│       │   │                               └── AnalyticsRepositoryImpl.kt
+│       │   │
+│       │   └── res/                                          📱 Recursos Android
+│       │       ├── drawable/
+│       │       ├── layout/
+│       │       ├── values/
+│       │       │   ├── colors.xml
+│       │       │   ├── strings.xml
+│       │       │   └── themes.xml
+│       │       └── mipmap/
+│       │
+│       ├── test/                                             🧪 Tests Unitarios
+│       │   └── java/
+│       │       └── com/
+│       │           └── billeteravirtual/
+│       │               └── app/
+│       │
+│       └── androidTest/                                      🧪 Tests Instrumentales
+│           └── java/
+│               └── com/
+│                   └── billeteravirtual/
+│                       └── app/
+│
+├── build.gradle.kts                                          ⚙️ Config Gradle Raíz
+├── settings.gradle.kts
+├── gradle.properties
+└── gradle/
+    └── wrapper/
+
+════════════════════════════════════════════════════════════════════════════════
+
+📊 ESTADÍSTICAS:
+
+✅ Total de archivos Kotlin: 64
+✅ Features implementados: 4 (auth, transactions, debts, analytics)
+✅ Capas por feature: 3 (presentation, domain, data)
+✅ Módulos core: 5 (network, datastore, services, utils, theme)
+
+════════════════════════════════════════════════════════════════════════════════
+
+🎯 FEATURE "TRANSACTIONS" - EXPLICACIÓN DETALLADA:
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ PRESENTATION                                                                 │
+│ ├── ui/                                                                      │
+│ │   ├── TransactionListScreen.kt     → Pantalla Compose con LazyColumn      │
+│ │   ├── AddTransactionScreen.kt      → Formulario de ingreso/gasto          │
+│ │   └── TransactionDetailScreen.kt   → Detalle de transacción individual    │
+│ └── viewmodel/                                                               │
+│     └── TransactionViewModel.kt      → Inyecta GetTransactionsUseCase,      │
+│                                          AddTransactionUseCase,              │
+│                                          CalculateBalanceUseCase (Hilt)      │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ DOMAIN (Puro Kotlin, sin Android)                                           │
+│ ├── models/                                                                  │
+│ │   ├── Transaction.kt               → data class Transaction(id, amount...)│
+│ │   └── TransactionType.kt           → enum (INGRESO, GASTO)                │
+│ ├── usecases/                                                                │
+│ │   ├── GetTransactionsUseCase.kt    → Obtiene lista de transacciones       │
+│ │   ├── AddTransactionUseCase.kt     → Valida y agrega transacción          │
+│ │   └── CalculateBalanceUseCase.kt   → Lógica: ingresos - gastos           │
+│ └── repository/                                                              │
+│     └── TransactionRepository.kt     → INTERFACE (contrato)                 │
+├─────────────────────────────────────────────────────────────────────────────┤
+│ DATA (Implementación)                                                        │
+│ ├── remote/                                                                  │
+│ │   ├── TransactionDataSource.kt     → suspend fun fetchTransactions()      │
+│ │   └── TransactionDto.kt            → JSON mapping (@Serializable)         │
+│ └── repository/                                                              │
+│     └── TransactionRepositoryImpl.kt → IMPLEMENTA TransactionRepository     │
+│                                         (usa DataSource + DataStore)         │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+════════════════════════════════════════════════════════════════════════════════

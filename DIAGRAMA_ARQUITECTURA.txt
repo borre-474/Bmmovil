@@ -1,0 +1,128 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║          ARQUITECTURA MODULAR - BILLETERA VIRTUAL ANDROID                    ║
+║          Clean Architecture + MVVM por Features                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                           📱 PRESENTATION LAYER                              │
+│                         (Jetpack Compose + ViewModel)                        │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐   │
+│  │   🔐 AUTH    │  │ 💰 TRANSACTIONS│ │  📊 DEBTS   │  │ 📈 ANALYTICS │   │
+│  │              │  │                │  │              │  │              │   │
+│  │ - LoginScreen│  │ - ListScreen   │  │ - ListScreen │  │ - ChartScreen│   │
+│  │ - RegisterUI │  │ - AddScreen    │  │ - AddScreen  │  │ - ReportUI   │   │
+│  │ - Onboarding │  │ - DetailScreen │  │              │  │              │   │
+│  └──────┬───────┘  └──────┬─────────┘  └──────┬───────┘  └──────┬───────┘   │
+│         │                 │                    │                 │           │
+│         ▼                 ▼                    ▼                 ▼           │
+│  ┌────────────────────────────────────────────────────────────────────┐     │
+│  │               ViewModels (MVVM State Management)                   │     │
+│  │  - AuthViewModel  - TransactionViewModel  - DebtViewModel  etc.    │     │
+│  └────────────────────────────────────────────────────────────────────┘     │
+│                                                                              │
+└──────────────────────────────────┬───────────────────────────────────────────┘
+                                   │
+                                   │ Dependency Injection (Hilt)
+                                   │
+┌──────────────────────────────────▼───────────────────────────────────────────┐
+│                            💼 DOMAIN LAYER                                   │
+│                     (Lógica de Negocio Pura - Kotlin)                        │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  ┌─────────────────────────────────────────────────────────────────┐        │
+│  │                        📋 MODELS (Data Classes)                 │        │
+│  │  User | Transaction | Debt | ChartData | TransactionType        │        │
+│  └─────────────────────────────────────────────────────────────────┘        │
+│                                                                              │
+│  ┌─────────────────────────────────────────────────────────────────┐        │
+│  │                      ⚙️ USE CASES (Business Logic)              │        │
+│  │                                                                  │        │
+│  │  • GetTransactionsUseCase                                        │        │
+│  │  • AddTransactionUseCase                                         │        │
+│  │  • CalculateBalanceUseCase ⭐ (ingresos - gastos)               │        │
+│  │  • LoginUseCase                                                  │        │
+│  │  • RegisterUseCase                                               │        │
+│  │  • GetDebtsUseCase                                               │        │
+│  │  • GenerateReportUseCase                                         │        │
+│  └─────────────────────────────────────────────────────────────────┘        │
+│                                                                              │
+│  ┌─────────────────────────────────────────────────────────────────┐        │
+│  │                  🔌 REPOSITORY INTERFACES (Contratos)            │        │
+│  │  TransactionRepository | AuthRepository | DebtRepository         │        │
+│  └─────────────────────────────────────────────────────────────────┘        │
+│                                                                              │
+└──────────────────────────────────┬───────────────────────────────────────────┘
+                                   │
+                                   │ Implementación
+                                   │
+┌──────────────────────────────────▼───────────────────────────────────────────┐
+│                             💾 DATA LAYER                                    │
+│                    (Implementación de Repositorios)                          │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  ┌────────────────────────┐          ┌────────────────────────┐             │
+│  │   🌐 REMOTE (API)      │          │   📱 LOCAL (DataStore) │             │
+│  │                        │          │                        │             │
+│  │ • TransactionDataSource│          │ • UserPreferences      │             │
+│  │ • AuthDataSource       │          │ • Session Storage      │             │
+│  │ • DebtDataSource       │          │                        │             │
+│  │ • DTOs (JSON mapping)  │          │                        │             │
+│  └───────────┬────────────┘          └──────────┬─────────────┘             │
+│              │                                   │                           │
+│              └──────────┬────────────────────────┘                           │
+│                         ▼                                                    │
+│         ┌───────────────────────────────────┐                               │
+│         │  Repository Implementations       │                               │
+│         │  (Une Remote + Local)             │                               │
+│         │                                    │                               │
+│         │  - TransactionRepositoryImpl       │                               │
+│         │  - AuthRepositoryImpl              │                               │
+│         │  - DebtRepositoryImpl              │                               │
+│         └───────────────────────────────────┘                               │
+│                                                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                            🔧 CORE (Transversal)                             │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  🌐 Network          🔒 Security        🎨 Theme          🛠️ Utils          │
+│  - Retrofit/Ktor     - Interceptors     - Colors         - Validators       │
+│  - ApiService        - Auth Headers     - Typography     - Formatters       │
+│  - Error Handling    - Token Refresh    - Shapes         - Constants        │
+│                                                                              │
+│  💾 DataStore        🔔 Services                                             │
+│  - Preferences       - FCM (Firebase)                                        │
+│  - Session           - Notifications                                         │
+│                                                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+════════════════════════════════════════════════════════════════════════════════
+
+🎯 FLUJO DE DATOS (Ejemplo: Cargar Transacciones)
+
+  1. UI (TransactionListScreen.kt)
+     └─> 2. ViewModel.loadTransactions()
+            └─> 3. GetTransactionsUseCase.invoke()
+                   └─> 4. TransactionRepository.getTransactions() [INTERFACE]
+                          └─> 5. TransactionRepositoryImpl [IMPLEMENTACIÓN]
+                                 └─> 6. TransactionDataSource.fetchFromAPI()
+                                        └─> 7. ApiService (Retrofit/Ktor)
+                                               └─> 8. Backend NoSQL (REST)
+                                                      │
+  ◄──────────────────────────────────────────────────┘
+  Response: List<Transaction>
+
+════════════════════════════════════════════════════════════════════════════════
+
+📚 PRINCIPIOS APLICADOS:
+
+✅ Separation of Concerns (SoC)
+✅ Dependency Inversion (DI con Hilt)
+✅ Single Responsibility (cada capa con 1 propósito)
+✅ Testability (Domain puro, sin dependencias Android)
+✅ Scalability (nuevos features = nueva carpeta)
+
+════════════════════════════════════════════════════════════════════════════════
